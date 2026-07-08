@@ -28,6 +28,12 @@
   --max: 1160px;
 }
 
+body.page-claude {
+  --color-accent: oklch(78% 0.13 154);
+  --color-accent-2: oklch(77% 0.14 72);
+  --color-focus: oklch(84% 0.13 154);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -38,8 +44,16 @@ body {
   margin: 0;
   overflow-x: clip;
   background:
-    radial-gradient(circle at 16% 8%, color-mix(in oklch, var(--color-accent) 28%, transparent) 0 14rem, transparent 27rem),
-    radial-gradient(circle at 82% 18%, color-mix(in oklch, var(--color-accent-2) 22%, transparent) 0 12rem, transparent 25rem),
+    radial-gradient(
+      circle at 16% 8%,
+      color-mix(in oklch, var(--color-accent) 28%, transparent) 0 14rem,
+      transparent 27rem
+    ),
+    radial-gradient(
+      circle at 82% 18%,
+      color-mix(in oklch, var(--color-accent-2) 22%, transparent) 0 12rem,
+      transparent 25rem
+    ),
     linear-gradient(135deg, var(--color-paper) 0%, oklch(9% 0.026 252) 100%);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -54,8 +68,15 @@ body::before {
   content: "";
   opacity: 0.26;
   background-image:
-    linear-gradient(color-mix(in oklch, var(--color-line) 40%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklch, var(--color-line) 40%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in oklch, var(--color-line) 40%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--color-line) 40%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 44px 44px;
   mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
@@ -64,6 +85,29 @@ main {
   width: min(100%, var(--max));
   margin: 0 auto;
   padding: var(--space-5);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  padding: var(--space-3) 0 0;
+}
+
+.site-nav__link {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in oklch, var(--color-line) 72%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--color-paper-2) 72%, transparent);
+  color: var(--color-muted);
+  line-height: 1;
+}
+
+.site-nav__link:hover,
+.site-nav__link--active {
+  border-color: color-mix(in oklch, var(--color-accent) 72%, var(--color-line));
+  color: var(--color-ink);
 }
 
 a {
@@ -162,7 +206,11 @@ h2 {
 
 .signal-strip span {
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(
+    90deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  );
   box-shadow: 0 0 38px color-mix(in oklch, var(--color-accent) 48%, transparent);
 }
 
@@ -209,7 +257,11 @@ h2 {
   left: calc(11rem + 25px);
   width: 2px;
   content: "";
-  background: linear-gradient(var(--color-accent), var(--color-line) 38%, var(--color-accent-2));
+  background: linear-gradient(
+    var(--color-accent),
+    var(--color-line) 38%,
+    var(--color-accent-2)
+  );
 }
 
 .milestone {
@@ -277,15 +329,24 @@ h2 {
   padding: var(--space-5);
   border: 1px solid color-mix(in oklch, var(--color-line) 78%, transparent);
   border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, color-mix(in oklch, var(--color-paper-2) 92%, transparent), color-mix(in oklch, var(--color-paper) 88%, transparent));
-  box-shadow: 0 16px 42px color-mix(in oklch, var(--color-shadow) 42%, transparent);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-paper-2) 92%, transparent),
+    color-mix(in oklch, var(--color-paper) 88%, transparent)
+  );
+  box-shadow: 0 16px 42px
+    color-mix(in oklch, var(--color-shadow) 42%, transparent);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .content:hover {
   transform: translateY(-2px);
   border-color: color-mix(in oklch, var(--color-accent) 60%, var(--color-line));
-  box-shadow: 0 22px 54px color-mix(in oklch, var(--color-shadow) 58%, transparent);
+  box-shadow: 0 22px 54px
+    color-mix(in oklch, var(--color-shadow) 58%, transparent);
 }
 
 .content p:not(.phase) {
