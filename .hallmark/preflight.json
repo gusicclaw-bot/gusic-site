@@ -1,0 +1,10 @@
+{
+  "scannedAt": "2026-07-08",
+  "framework": "vanilla HTML",
+  "fontStack": "Google Fonts: Space Grotesk, IBM Plex Mono",
+  "palette": "CSS custom properties with OKLCH tokens",
+  "motion": "motion-cut",
+  "spacing": "CSS custom property spacing scale",
+  "preserve": ["static GitHub Pages deployment"],
+  "introduced": ["archival timeline macrostructure", "atmospheric token system", "responsive timeline layout"]
+}
